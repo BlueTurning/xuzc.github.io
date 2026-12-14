@@ -54,6 +54,16 @@ footer .row{gap:15px}
 #conferences ul{display:grid;grid-template-columns:repeat(3,1fr);gap:0 24px}
 @media(max-width:950px){#journals ul{columns:1}#conferences ul{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:650px){.reviewing ul{margin-top:10px}}
+
+#traffic{margin:0 0 22px;padding:16px 20px;background:#f1f7ff;border-radius:9px;color:#385674;font-size:14px}
+#traffic .counts,#places{display:flex;align-items:baseline;gap:5px 24px;flex-wrap:wrap}
+#traffic .counts>span{display:inline-flex;align-items:baseline;gap:8px}
+#traffic b{font:600 23px/1.35 Arial;color:#085eb7;font-variant-numeric:tabular-nums}
+#traffic small{margin-left:auto;font-size:13px}#places{padding-top:9px;margin-top:10px;border-top:1px solid #d5e4f3}
+#places:empty{display:none}#places strong{margin-left:7px;color:#11355d}
+#traffic details{margin-top:8px}#traffic summary{padding:7px 0 0;font-size:14px}
+#traffic .other{display:flex;flex-wrap:wrap;gap:5px 22px;padding:8px 0}
+@media(max-width:650px){#traffic{padding:14px}#traffic small{margin-left:0;width:100%}#traffic .counts{gap:6px 14px}#traffic b{font-size:20px}}
 </style><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cg%20fill%3D%22%23fff0b5%22%20stroke%3D%22%23173e66%22%20stroke-width%3D%222.6%22%3E%3Cellipse%20cx%3D%2216%22%20cy%3D%2215%22%20rx%3D%225%22%20ry%3D%2213%22%20transform%3D%22rotate%28-12%2016%2015%29%22%2F%3E%3Cellipse%20cx%3D%2232%22%20cy%3D%2215%22%20rx%3D%225%22%20ry%3D%2213%22%20transform%3D%22rotate%2812%2032%2015%29%22%2F%3E%3Cellipse%20cx%3D%2224%22%20cy%3D%2231%22%20rx%3D%2220%22%20ry%3D%2215%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23173e66%22%3E%3Ccircle%20cx%3D%2217%22%20cy%3D%2230%22%20r%3D%222.4%22%2F%3E%3Ccircle%20cx%3D%2231%22%20cy%3D%2230%22%20r%3D%222.4%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M20%2035q2%204%204%200q2%204%204%200%22%20fill%3D%22none%22%20stroke%3D%22%23173e66%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M10%2034h3m22%200h3%22%20stroke%3D%22%23ef9da1%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E"></head><body id="top"><header><nav class="wrap"><a class="brand" href="#top"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><circle cx="22.0" cy="18.0" r="3.0" fill="#0655a5"/><circle cx="15.1" cy="20.7" r="2.945" fill="#087bd8"/><circle cx="18.3" cy="14.0" r="2.89" fill="#25a4cb"/><circle cx="20.4" cy="21.2" r="2.835" fill="#0655a5"/><circle cx="14.1" cy="17.3" r="2.78" fill="#087bd8"/><circle cx="21.4" cy="15.9" r="2.725" fill="#25a4cb"/><circle cx="17.0" cy="21.9" r="2.67" fill="#0655a5"/><circle cx="14.3" cy="10.9" r="2.615" fill="#087bd8"/><circle cx="25.5" cy="20.7" r="2.56" fill="#25a4cb"/><circle cx="10.6" cy="21.1" r="2.505" fill="#0655a5"/><circle cx="21.4" cy="10.8" r="2.45" fill="#087bd8"/><circle cx="20.4" cy="25.6" r="2.395" fill="#25a4cb"/><circle cx="11.1" cy="14.0" r="2.34" fill="#0655a5"/><circle cx="25.8" cy="16.3" r="2.285" fill="#087bd8"/><circle cx="11.1" cy="27.8" r="2.23" fill="#25a4cb"/><circle cx="16.5" cy="6.1" r="2.175" fill="#0655a5"/><circle cx="27.2" cy="25.7" r="2.12" fill="#087bd8"/><circle cx="6.0" cy="18.5" r="2.065" fill="#25a4cb"/><circle cx="26.5" cy="9.5" r="2.01" fill="#0655a5"/></svg>Zichen Xu</a><a href="#research"><span class="en">Research</span><span class="zh" lang="zh-CN">研究</span></a><a href="#publications"><span class="en">Publications</span><span class="zh" lang="zh-CN">论文</span></a><a href="#cv"><span class="en">CV</span><span class="zh" lang="zh-CN">履历</span></a><a href="#contact"><span class="en">Contact</span><span class="zh" lang="zh-CN">联系</span></a><button id="lang"><span class="en">中文</span><span class="zh" lang="zh-CN">English</span></button></nav></header>
 <main><div class="wrap hero"><img style="grid-column:2;grid-row:1" src="files/Self.png" alt="Zichen Xu 徐子晨"><div style="grid-column:1;grid-row:1">
 <h1>Zichen Xu <small lang="zh-CN">徐子晨</small></h1>
@@ -96,8 +106,16 @@ footer .row{gap:15px}
 <details><summary><span class="en">Academic visits</span><span class="zh" lang="zh-CN">学术访问</span></summary><div class="entry cv"><div class="year">2025</div><div><span class="en">Huazhong University of Science and Technology · Xiamen University · Harbin Institute of Technology, Shenzhen</span><span class="zh" lang="zh-CN">华中科技大学电气与电子工程学院 · 厦门大学公共卫生学院 · 哈尔滨工业大学（深圳）智能科学与工程学院</span></div></div><div class="entry cv"><div class="year">2024</div><div><span class="en">The University of Tokyo · Osaka University</span><span class="zh" lang="zh-CN">东京大学 · 大阪大学</span></div></div><div class="entry cv"><div class="year">2023</div><div><span class="en">Huazhong University of Science and Technology</span><span class="zh" lang="zh-CN">华中科技大学机械科学与工程学院</span></div></div></details></section><section id="contact"><h2><span class="en">Contact</span><span class="zh" lang="zh-CN">联系方式</span></h2>
 <p><span class="en">I welcome questions and collaboration proposals on magnetic microrobotics, soft robots and biohybrid actuation.</span><span class="zh" lang="zh-CN">欢迎就磁驱微型机器人、软体机器人与生物混合驱动开展学术交流与合作。</span></p>
 <div class="links"><a class="mail" href="mailto:xuzichenblue@gmail.com">xuzichenblue@gmail.com</a><a href="https://scholar.google.com/citations?user=fFGOEMcAAAAJ">Google Scholar <i aria-hidden="true">→</i></a><a href="https://orcid.org/0009-0000-9588-6630">ORCID <i aria-hidden="true">→</i></a><a href="https://blog.sciencenet.cn/home.php?mod=space&amp;uid=3567318" target="_blank" rel="noopener noreferrer"><span class="en">ScienceNet Blog (Chinese)</span><span class="zh" lang="zh-CN">科学网博客</span> <i aria-hidden="true">→</i></a><a href="https://www.researchgate.net/profile/Zichen_Xu6">ResearchGate <i aria-hidden="true">→</i></a><a href="https://www.scopus.com/authid/detail.uri?authorId=57846212800">Scopus <i aria-hidden="true">→</i></a></div></section>
-<footer><div class="row"><div class="stamp">© 2026 Zichen Xu　<span class="en">Updated December 2026</span><span class="zh" lang="zh-CN">更新于 2026 年 12 月</span></div>
-<a class="usagi" href="#top"><span><b aria-hidden="true">Yaha!</b><span class="en">Back to top ↑</span><span class="zh" lang="zh-CN">返回顶部 ↑</span></span><img src="images/usaki.png" width="74" height="74" loading="lazy" alt="Usagi · 乌撒奇"></a></div><div style="margin-top:16px;font-size:13px;color:#536983"><span class="en">This site uses <a href="https://www.cloudflare.com/web-analytics/" rel="noreferrer">Cloudflare Web Analytics</a> for aggregate traffic statistics by country or region. No analytics cookies are used.</span><span class="zh" lang="zh-CN">本站使用 <a href="https://www.cloudflare.com/web-analytics/" rel="noreferrer">Cloudflare Web Analytics</a> 按国家或地区汇总访问量，不使用统计 Cookie。</span></div></footer></div></main>
+<footer>
+<div id="traffic" hidden>
+<div class="counts">
+<span><b id="vcount"></b><span class="en">Page views</span><span class="zh" lang="zh-CN">累计浏览量</span></span>
+<span><b id="ccount"></b><span class="en">Countries &amp; regions</span><span class="zh" lang="zh-CN">国家或地区</span></span>
+<small><span class="en">Since 14 Dec 2026</span><span class="zh" lang="zh-CN">自 2026 年 12 月 14 日起</span></small>
+</div><div id="places"></div>
+<details hidden><summary><span class="en">More regions</span><span class="zh" lang="zh-CN">更多地区</span></summary><div class="other"></div></details>
+</div><div class="row"><div class="stamp">© 2026 Zichen Xu　<span class="en">Updated December 2026</span><span class="zh" lang="zh-CN">更新于 2026 年 12 月</span></div>
+<a class="usagi" href="#top"><span><b aria-hidden="true">Yaha!</b><span class="en">Back to top ↑</span><span class="zh" lang="zh-CN">返回顶部 ↑</span></span><img src="images/usaki.png" width="74" height="74" loading="lazy" alt="Usagi · 乌撒奇"></a></div><div style="margin-top:16px;font-size:13px;color:#536983"><span class="en">The public counter totals page loads by country or region. This site also uses <a href="https://www.cloudflare.com/web-analytics/" rel="noreferrer">Cloudflare Web Analytics</a> for aggregate traffic statistics by country or region. No analytics cookies are used.</span><span class="zh" lang="zh-CN">公开计数按国家或地区汇总页面加载次数。本站另使用 <a href="https://www.cloudflare.com/web-analytics/" rel="noreferrer">Cloudflare Web Analytics</a> 按国家或地区汇总访问量，不使用统计 Cookie。</span></div></footer></div></main>
 <dialog><button id="close"><span class="en">Close</span><span class="zh" lang="zh-CN">关闭</span> ×</button><img alt=""></dialog><script>
 function openSection(id){
  const pane=document.getElementById(id)?.querySelector('details');
@@ -116,6 +134,50 @@ document.querySelectorAll('.figure').forEach(btn=>btn.onclick=()=>{
  const img=dlg.querySelector('img');img.src=btn.firstChild.src;img.alt=btn.firstChild.alt;dlg.showModal();
 });
 dlg.onclick=()=>dlg.close();
+</script>
+<script>
+(() => {
+  if (location.hostname !== 'blueturning.github.io') return;
+  const endpoint='https://xuzc-home-stats.xuzichenblue.workers.dev/views';
+  const panel=document.getElementById('traffic');
+  const field=sel=>panel.querySelector(sel);
+  function display({views,regions}) {
+    if (!Number.isSafeInteger(views) || !Array.isArray(regions)) return;
+    const num=n=>n.toLocaleString('en-US');
+    const list=regions.filter(r=>/^[A-Z]{2}$/.test(r.region)&&Number.isSafeInteger(r.n));
+    field('#vcount').textContent=num(views);
+    field('#ccount').textContent=num(list.length);
+    const labels=['en','zh-CN'].map(lang=>window.Intl?.DisplayNames?new Intl.DisplayNames([lang],{type:'region'}):null);
+    field('#places').replaceChildren();field('.other').replaceChildren();
+    list.forEach(({region,n},i)=>{
+      const line=document.createElement('span');
+      labels.forEach((label,k)=>{
+        const name=document.createElement('span');
+        name.className=k?'zh':'en';name.lang=k?'zh-CN':'en';
+        name.textContent=label?.of(region)||region;line.append(name);
+      });
+      const count=document.createElement('strong');
+      count.textContent=num(n);line.append(count);
+      field(i<5?'#places':'.other').append(line);
+    });
+    field('details').hidden=list.length<=5;
+    panel.hidden=false;
+  }
+  async function load(add) {
+    const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),8500);
+    try {
+      const res=await fetch(endpoint,{method:add?'POST':'GET',body:add?'view':undefined,credentials:'omit',referrerPolicy:'no-referrer',signal:ctl.signal});
+      if(res.ok)display(await res.json());
+    } catch {} finally {clearTimeout(timer)}
+  }
+  function start(){
+    if(document.visibilityState!=='visible')return;
+    document.removeEventListener('visibilitychange',start);
+    load(true);
+  }
+  document.addEventListener('visibilitychange',start);start();
+  window.addEventListener('pageshow',e=>{if(e.persisted)load(false)});
+})();
 </script>
 <!-- Cloudflare Web Analytics -->
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f924223594ac48588945805892cd6de5"}'></script>
