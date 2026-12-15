@@ -55,6 +55,7 @@ footer .row{gap:15px}
 @media(max-width:950px){#journals ul{columns:1}#conferences ul{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:650px){.reviewing ul{margin-top:10px}}
 
+#visit-report{font-size:13px;margin-top:10px;border-top:1px solid #d5e4f3;padding-top:9px}
 #traffic{margin:0 0 22px;padding:16px 20px;background:#f1f7ff;border-radius:9px;color:#385674;font-size:14px}
 #traffic .counts,#places{display:flex;align-items:baseline;gap:5px 24px;flex-wrap:wrap}
 #traffic .counts>span{display:inline-flex;align-items:baseline;gap:8px}
@@ -107,15 +108,19 @@ footer .row{gap:15px}
 <p><span class="en">I welcome questions and collaboration proposals on magnetic microrobotics, soft robots and biohybrid actuation.</span><span class="zh" lang="zh-CN">欢迎就磁驱微型机器人、软体机器人与生物混合驱动开展学术交流与合作。</span></p>
 <div class="links"><a class="mail" href="mailto:xuzichenblue@gmail.com">xuzichenblue@gmail.com</a><a href="https://scholar.google.com/citations?user=fFGOEMcAAAAJ">Google Scholar <i aria-hidden="true">→</i></a><a href="https://orcid.org/0009-0000-9588-6630">ORCID <i aria-hidden="true">→</i></a><a href="https://blog.sciencenet.cn/home.php?mod=space&amp;uid=3567318" target="_blank" rel="noopener noreferrer"><span class="en">ScienceNet Blog (Chinese)</span><span class="zh" lang="zh-CN">科学网博客</span> <i aria-hidden="true">→</i></a><a href="https://www.researchgate.net/profile/Zichen_Xu6">ResearchGate <i aria-hidden="true">→</i></a><a href="https://www.scopus.com/authid/detail.uri?authorId=57846212800">Scopus <i aria-hidden="true">→</i></a></div></section>
 <footer>
-<div id="traffic" hidden>
+<div id="traffic">
+<div id="live-count" hidden>
 <div class="counts">
 <span><b id="vcount"></b><span class="en">Page views</span><span class="zh" lang="zh-CN">累计浏览量</span></span>
 <span><b id="ccount"></b><span class="en">Countries &amp; regions</span><span class="zh" lang="zh-CN">国家或地区</span></span>
 <small><span class="en">Since 14 Dec 2026</span><span class="zh" lang="zh-CN">自 2026 年 12 月 14 日起</span></small>
 </div><div id="places"></div>
 <details hidden><summary><span class="en">More regions</span><span class="zh" lang="zh-CN">更多地区</span></summary><div class="other"></div></details>
+</div>
+<div id="counter-status" role="status"><span class="en">Connecting to the live counter…</span><span class="zh" lang="zh-CN">正在连接实时计数服务…</span></div>
+<div id="visit-report"><span class="en">Cloudflare visit snapshot · 24 hours ending 15 Dec 2026 · Japan 16 · China 4</span><span class="zh" lang="zh-CN">Cloudflare 独立访问快照 · 截至 2026 年 12 月 15 日的 24 小时 · 日本 16 次 · 中国 4 次</span></div>
 </div><div class="row"><div class="stamp">© 2026 Zichen Xu　<span class="en">Updated December 2026</span><span class="zh" lang="zh-CN">更新于 2026 年 12 月</span></div>
-<a class="usagi" href="#top"><span><b aria-hidden="true">Yaha!</b><span class="en">Back to top ↑</span><span class="zh" lang="zh-CN">返回顶部 ↑</span></span><img src="images/usaki.png" width="74" height="74" loading="lazy" alt="Usagi · 乌撒奇"></a></div><div style="margin-top:16px;font-size:13px;color:#536983"><span class="en">The public counter totals page loads by country or region. This site also uses <a href="https://www.cloudflare.com/web-analytics/" rel="noreferrer">Cloudflare Web Analytics</a> for aggregate traffic statistics by country or region. No analytics cookies are used.</span><span class="zh" lang="zh-CN">公开计数按国家或地区汇总页面加载次数。本站另使用 <a href="https://www.cloudflare.com/web-analytics/" rel="noreferrer">Cloudflare Web Analytics</a> 按国家或地区汇总访问量，不使用统计 Cookie。</span></div></footer></div></main>
+<a class="usagi" href="#top"><span><b aria-hidden="true">Yaha!</b><span class="en">Back to top ↑</span><span class="zh" lang="zh-CN">返回顶部 ↑</span></span><img src="images/usaki.png" width="74" height="74" loading="lazy" alt="Usagi · 乌撒奇"></a></div><div style="margin-top:16px;font-size:13px;color:#536983"><span class="en">Page views include only loads that reach the counter. Visits are measured separately. This site also uses <a href="https://www.cloudflare.com/web-analytics/" rel="noreferrer">Cloudflare Web Analytics</a> for aggregate traffic statistics by country or region. No analytics cookies are used.</span><span class="zh" lang="zh-CN">累计浏览量仅包含成功上报的页面加载，访问次数独立统计。本站另使用 <a href="https://www.cloudflare.com/web-analytics/" rel="noreferrer">Cloudflare Web Analytics</a> 按国家或地区汇总访问量，不使用统计 Cookie。</span></div></footer></div></main>
 <dialog><button id="close"><span class="en">Close</span><span class="zh" lang="zh-CN">关闭</span> ×</button><img alt=""></dialog><script>
 function openSection(id){
  const pane=document.getElementById(id)?.querySelector('details');
@@ -147,36 +152,73 @@ dlg.onclick=()=>dlg.close();
     const list=regions.filter(r=>/^[A-Z]{2}$/.test(r.region)&&Number.isSafeInteger(r.n));
     field('#vcount').textContent=num(views);
     field('#ccount').textContent=num(list.length);
-    const labels=['en','zh-CN'].map(lang=>window.Intl?.DisplayNames?new Intl.DisplayNames([lang],{type:'region'}):null);
-    field('#places').replaceChildren();field('.other').replaceChildren();
+    const labels=['en','zh-CN'].map(lang=>window.Intl && Intl.DisplayNames?new Intl.DisplayNames([lang],{type:'region'}):null);
+    field('#places').textContent='';field('.other').textContent='';
     list.forEach(({region,n},i)=>{
       const line=document.createElement('span');
       labels.forEach((label,k)=>{
         const name=document.createElement('span');
         name.className=k?'zh':'en';name.lang=k?'zh-CN':'en';
-        name.textContent=label?.of(region)||region;line.append(name);
+        name.textContent=label ? label.of(region) : region;line.append(name);
       });
       const count=document.createElement('strong');
       count.textContent=num(n);line.append(count);
       field(i<5?'#places':'.other').append(line);
     });
     field('details').hidden=list.length<=5;
-    panel.hidden=false;
+    field('#live-count').hidden=false;
+    field('#counter-status').hidden=true;
+    if(Date.now()>Date.UTC(2026,11,22))field('#visit-report').hidden=true;
+    return true;
   }
-  async function load(add) {
-    const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),8500);
+  const status=field('#counter-status');
+  let id='view',attempt=0,busy=false,done=false,started=0,timer;
+  function unavailable(){
+    status.querySelector('.en').textContent='Live count unavailable. This page view may be missing.';
+    status.querySelector('.zh').textContent='实时计数暂不可用，本次浏览可能未计入。';
+  }
+  async function load(add){
+    if(busy)return;
+    busy=true;
+    const ctl=window.AbortController ? new AbortController() : null;
+    const timeout=setTimeout(()=>{if(ctl)ctl.abort();if(add)unavailable()},20000);
     try {
-      const res=await fetch(endpoint,{method:add?'POST':'GET',body:add?'view':undefined,credentials:'omit',referrerPolicy:'no-referrer',signal:ctl.signal});
-      if(res.ok)display(await res.json());
-    } catch {} finally {clearTimeout(timer)}
+      const opts={method:add?'POST':'GET',credentials:'omit',referrerPolicy:'no-referrer'};
+      if(ctl)opts.signal=ctl.signal;
+      if(add){
+        attempt++;
+        opts.body=id;
+        opts.headers={'Content-Type':'text/plain;charset=UTF-8'};
+        opts.keepalive=true;
+      }
+      const res=await fetch(endpoint,opts);
+      if(!res.ok || !display(await res.json()))throw Error();
+      done=true;
+    } catch(e) {
+      if(add){
+        unavailable();
+        if(id!=='view' && attempt<4)timer=setTimeout(start,[0,2000,8000,30000][attempt]);
+        else done=true;
+      }
+    } finally {clearTimeout(timeout);busy=false}
   }
   function start(){
-    if(document.visibilityState!=='visible')return;
-    document.removeEventListener('visibilitychange',start);
+    if(document.visibilityState==='hidden'||done||busy)return;
+    clearTimeout(timer);
+    if(!started){
+      started=Date.now();
+      if(window.crypto && crypto.getRandomValues){
+        id=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>('0'+b.toString(16)).slice(-2)).join('');
+      }
+    }
+    if(Date.now()-started>240000 || Date.now()<started){done=true;load(false);return}
+    if(navigator.onLine===false){unavailable();return}
     load(true);
   }
-  document.addEventListener('visibilitychange',start);start();
-  window.addEventListener('pageshow',e=>{if(e.persisted)load(false)});
+  document.addEventListener('visibilitychange',start);
+  window.addEventListener('online',start);
+  window.addEventListener('pageshow',e=>{if(e.persisted){if(done)load(false);else start()}});
+  start();
 })();
 </script>
 <!-- Cloudflare Web Analytics -->
