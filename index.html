@@ -152,6 +152,11 @@ dlg.onclick=()=>dlg.close();
     const list=regions.filter(r=>/^[A-Z]{2}$/.test(r.region)&&Number.isSafeInteger(r.n));
     field('#vcount').textContent=num(views);
     field('#ccount').textContent=num(list.length);
+    const regionNames={
+      TW:['Taiwan, China','中国台湾'],
+      HK:['Hong Kong, China','中国香港'],
+      MO:['Macao, China','中国澳门']
+    };
     const labels=['en','zh-CN'].map(lang=>window.Intl && Intl.DisplayNames?new Intl.DisplayNames([lang],{type:'region'}):null);
     field('#places').textContent='';field('.other').textContent='';
     list.forEach(({region,n},i)=>{
@@ -159,7 +164,7 @@ dlg.onclick=()=>dlg.close();
       labels.forEach((label,k)=>{
         const name=document.createElement('span');
         name.className=k?'zh':'en';name.lang=k?'zh-CN':'en';
-        name.textContent=label ? label.of(region) : region;line.append(name);
+        name.textContent=regionNames[region] ? regionNames[region][k] : (label ? label.of(region) : region);line.append(name);
       });
       const count=document.createElement('strong');
       count.textContent=num(n);line.append(count);
